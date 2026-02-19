@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>龙族世界：路明非与伙伴们</title>
+    <script src="https://image.uc.cn/s/uae/g/3n/mos-production/fontawesome-free-7.1.0-web/js/all.min.js"></script>
+    <script src="https://image.uc.cn/s/uae/g/3n/mos-production/0915/3.4.17.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: linear-gradient(to bottom, #00001a, #000000);
+            color: #e0e0ff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, .nav-brand, .login-title {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+
+        /* 自定义登录界面样式 */
+        #loginScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(ellipse at center, #0b0c2a, #000);
+            transition: opacity 1.5s ease-out;
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 60px rgba(0, 0, 50, 0.7);
+            z-index: 10;
+            position: relative;
+        }
+
+        .login-title {
+            color: #fff;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 10px rgba(64, 156, 255, 0.7);
+        }
+
+        .login-subtitle {
+            color: #a0b0ff;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 15px 20px;
+            margin-bottom: 1.2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            font-family: 'Rajdhani', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .login-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .login-input:focus {
+            outline: none;
+            border-color: #409cff;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 15px rgba(64, 156, 255, 0.4);
+        }
+
+        .login-btn {
+            background: linear-gradient(135deg, #409cff, #0056cc);
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            border-radius: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            letter-spacing: 1.5px;
+            transition: all 0.3s;
+            margin-top: 0.5rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(135deg, #5cabff, #0066e6);
+            box-shadow: 0 0 25px rgba(64, 156, 255, 0.7);
+            transform: translateY(-2px);
+        }
+
+        /* 星空特效 */
+        #starsCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: pulse 3s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        /* 主页面导航 */
+        .main-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 10, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 900;
+            padding: 1rem 2rem;
+            display: none;
+            border-bottom: 1px solid rgba(64, 156, 255, 0.3);
+        }
+
+        .nav-brand {
+            font-size: 1.8rem;
+            color: #409cff;
+            text-decoration: none;
+        }
+
+        .nav-link {
+            color: #a0b0ff;
+            margin-left: 2rem;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: #fff;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #409cff;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* 角色区块 */
+        .character-section {
+            min-height: 100vh;
+            padding: 100px 2rem 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .dragon-border {
+            height: 4px;
+            width: 200px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            position: relative;
+        }
+
+        .dragon-border::before, .dragon-border::after {
+            content: '🐉';
+            position: absolute;
+            top: -12px;
+            font-size: 1.5rem;
+        }
+
+        .dragon-border::before {
+            left: 0;
+            transform: translateX(-50%);
+        }
+
+        .dragon-border::after {
+            right: 0;
+            transform: translateX(50%);
+        }
+
+        .section-title {
+            font-size: 3rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 15px rgba(64, 156, 255, 0.5);
+        }
+
+        .section-subtitle {
+            color: #a0b0ff;
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .char-image-container {
+                order: -1;
+            }
+        }
+
+        .char-image-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            transition: transform 0.5s, box-shadow 0.5s;
+            height: 500px;
+            position: relative;
+        }
+
+        .char-image-container:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .char-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .text-content {
+            padding: 1rem;
+        }
+
+        .character-name {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .character-name::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: #d4af37;
+        }
+
+        .character-intro {
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .quote-title {
+            color: #d4af37;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quote-title i {
+            font-size: 1.2rem;
+        }
+
+        .quote-block {
+            background: rgba(20, 25, 60, 0.4);
+            border-left: 4px solid #409cff;
+            padding: 1.5rem;
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 1.5rem;
+            position: relative;
+            font-style: italic;
+            line-height: 1.7;
+        }
+
+        .quote-block::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 3rem;
+            color: rgba(64, 156, 255, 0.3);
+            font-family: serif;
+        }
+
+        /* 音乐播放器 */
+        .music-player {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(0, 5, 20, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1.2rem;
+            width: 320px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(64, 156, 255, 0.3);
+            z-index: 800;
+            display: none;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .player-title {
+            color: #409cff;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .play-btn {
+            background: #409cff;
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .play-btn:hover {
+            background: #5cabff;
+            transform: scale(1.1);
+        }
+
+        .track-info {
+            flex-grow: 1;
+        }
+
+        .track-name {
+            color: #fff;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .track-author {
+            color: #a0b0ff;
+            font-size: 0.9rem;
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .volume-slider {
+            flex-grow: 1;
+            -webkit-appearance: none;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #409cff;
+            cursor: pointer;
+        }
+
+        .track-list {
+            margin-top: 1rem;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .track-item {
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+            color: #ccc;
+            font-size: 0.95rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .track-item:hover {
+            background: rgba(64, 156, 255, 0.1);
+        }
+
+        .track-item.active {
+            background: rgba(64, 156, 255, 0.2);
+            color: #fff;
+        }
+
+        /* 页脚 */
+        .main-footer {
+            background: rgba(5, 10, 30, 0.9);
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(64, 156, 255, 0.3);
+            position: relative;
+        }
+
+        .footer-emblem {
+            width: 120px;
+            margin: 0 auto 1.5rem;
+            opacity: 0.8;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-link {
+            color: #a0b0ff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-link:hover {
+            color: #fff;
+        }
+
+        .disclaimer {
+            color: #888;
+            font-size: 0.9rem;
+            max-width: 800px;
+            margin: 2rem auto 0;
+            line-height: 1.6;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+        }
+
+        /* 背景装饰 */
+        .bg-particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(64, 156, 255, 0.3), transparent);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* 区块背景色 */
+        #lumingfei {
+            background: linear-gradient(to bottom, rgba(10, 15, 40, 0.7), rgba(0, 0, 10, 0.9));
+        }
+
+        #lumingze {
+            background: linear-gradient(to bottom, rgba(30, 10, 40, 0.7), rgba(10, 0, 20, 0.9));
+        }
+
+        #chuzihang {
+            background: linear-gradient(to bottom, rgba(20, 25, 50, 0.7), rgba(5, 10, 25, 0.9));
+        }
+
+        #huiliyi {
+            background: linear-gradient(to bottom, rgba(40, 15, 30, 0.7), rgba(15, 5, 20, 0.9));
+        }
+    </style>
+<script>
+!(function(j,a,g){j.__itrace_conf = {bid: 'kt40h0wl-koyh4af8',rel: '', uid: 'b28ed6b2-29a4-4258-8d34-56d22910c221' ,  spa: true, plugins:['jserror','interface','perf','resource','flow','blank']};var b = a.createElement("script");var d = a.getElementsByTagName("script")[0];b.type = "text/javascript";b.crossorigin = true;b.async = true;b.onload = function(){j.__itrace && j.__itrace.setReady()};d.parentNode.insertBefore(b,d);b.src = g})(window, document, "https://g.alicdn.com/woodpeckerx/itrace-next/itrace.iife.js")
+</script>
+</head>
+<body>
+    <!-- 星空登录界面 -->
+    <div id="loginScreen">
+        <canvas id="starsCanvas"></canvas>
+        <div class="login-container">
+            <h1 class="login-title">Welcome to the Dragon World</h1>
+            <p class="login-subtitle">Enter the Bloodline</p>
+            <form id="loginForm">
+                <input type="text" class="login-input" placeholder="Username" required>
+                <input type="password" class="login-input" placeholder="Password" required>
+                <button type="submit" class="login-btn">Awaken Your Blood</button>
+            </form>
+            <p style="color: rgba(255,255,255,0.5); margin-top: 1rem; font-size: 0.9rem;">(无需真实凭证，点击即可进入)</p>
+        </div>
+    </div>
+
+    <!-- 主页面导航 -->
+    <nav class="main-nav">
+        <div style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto;">
+            <a href="#" class="nav-brand">CASSEL ACADEMY</a>
+            <div>
+                <a href="#lumingfei" class="nav-link">路明非</a>
+                <a href="#lumingze" class="nav-link">路鸣泽</a>
+                <a href="#chuzihang" class="nav-link">楚子航</a>
+                <a href="#huiliyi" class="nav-link">绘梨衣</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 角色展示区域 -->
+    <main>
+        <!-- 路明非 -->
+        <section id="lumingfei" class="character-section">
+            <div class="section-header">
+                <div class="dragon-border"></div>
+                <h2 class="section-title">THE WEAKLING HERO</h2>
+                <p class="section-subtitle">从衰小孩到屠龙者，孤独是他的铠甲，契约是他的枷锁</p>
+            </div>
+            <div class="content-wrapper">
+                <div class="char-image-container">
+                    <img src="https://agent.qianwen.com/mos/fa88e8c2c57c4e11a4e0d03df471dfb3/6a9bbc8303662f2ebb8a336a9487bcdc" alt="路明非艺术形象：橙发紫眼少年身穿紫色外套站立，背景有红发女性角色，展现其动漫造型" class="char-image">
+                </div>
+                <div class="text-content">
+                    <h3 class="character-name">路明非</h3>
+                    <p class="character-intro">
+                        男主角，普通高中生出身，十八岁前寄宿于叔叔婶婶家，理想仅为看报摊。因血统被评S级而进入卡塞尔学院，开启屠龙生涯。与自称弟弟的路鸣泽签订生命契约，多次濒死重生，斩杀多位龙王。逐渐意识到自己是"世界上最大的怪物"，为追寻身份真相前往黑天鹅港。
+                    </p>
+                    <p class="character-intro">
+                        具有"废柴"个性，爱吐槽，常蹦出烂话，做事衰到极点；因龙血产生的"血之哀"无法融入群体，生活中敏感、孤独、不自信；表面嬉皮笑脸掩盖内心不安，实则极度孤独；成长中逐渐觉醒守护意志，为他人屡次牺牲自我。
+                    </p>
+                    <div class="quote-title"><i class="fas fa-quote-left"></i> 经典台词</div>
+                    <div class="quote-block">"我是个偶尔会发疯的人啊！"</div>
+                    <div class="quote-block">"如果这个世界不喜欢你，那它就是我的敌人了。"</div>
+                    <div class="quote-block">"是啊，你是小怪兽，可小怪兽也有小怪兽的好朋友，孤独的小怪兽们害怕得靠在一起，但如果正义的奥特曼要来杀你，我就帮你把正义的奥特曼杀死。可是我答应了，却没有做到。"</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 路鸣泽 -->
+        <section id="lumingze" class="character-section">
+            <div class="section-header">
+                <div class="dragon-border"></div>
+                <h2 class="section-title">THE DEMON PRINCE</h2>
+                <p class="section-subtitle">优雅的魔鬼，偏执的弟弟，权与力的代言人</p>
+            </div>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <h3 class="character-name">路鸣泽</h3>
+                    <p class="character-intro">
+                        神秘角色，外表为约十三四岁的精致男孩，拥有淡金色黄金瞳，穿黑色晚礼服与白色方口小皮鞋；真实年龄至少数千年；掌握大量言灵，所有言灵对其无效并可强行打断；专属能力为"梦境"；与路明非的灵魂契约将在四次交易完成后解除，届时路明非的生命将归其所有。
+                    </p>
+                    <p class="character-intro">
+                        本质是高贵的绅士，举止优雅，内心流淌暴力与欲望的火焰，奉行"权与力"的信条，是残忍魔鬼；对哥哥路明非有深厚而偏执的情感，致力于将其变为信奉"权与力"的人；性格多面：有时高贵冷艳，有时耍贱卖萌，时而忧伤时而恶搞，非常腹黑；说话一针见血，能剖开路明非心思，偶尔展现残忍暴虐与疯狂偏执。
+                    </p>
+                    <div class="quote-title"><i class="fas fa-quote-left"></i> 经典台词</div>
+                    <div class="quote-block">"真正爱你的人，只有魔鬼。只有我这个魔鬼啊!嗨!哥哥，为什么不拥抱我呢?为什么不用抱着个世界上唯一需要你的人?"</div>
+                    <div class="quote-block">"权力是让人着迷的东西，当你试着拥有权与利，你就很难回头了，哥哥……你进我的圈套了——路鸣泽"</div>
+                    <div class="quote-block">"我们这种人，生来就是要毁灭一些东西。前面是山，我们就爬山，前面是海，我们就渡海，前面是皇宫，我们就开炮！"</div>
+                </div>
+                <div class="char-image-container">
+                    <img src="https://agent.qianwen.com/mos/fa88e8c2c57c4e11a4e0d03df471dfb3/949714881afe6321c140ffda5bc64678" alt="路鸣泽艺术形象：身穿黑色晚礼服坐于黄金宝座之上，周围堆满金器，画面华丽高贵，体现其小魔鬼气质" class="char-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- 楚子航 -->
+        <section id="chuzihang" class="character-section">
+            <div class="section-header">
+                <div class="dragon-border"></div>
+                <h2 class="section-title">THE LONELY FLAME</h2>
+                <p class="section-subtitle">永燃的黄金瞳，沉默的守护者，背负过往的孤狼</p>
+            </div>
+            <div class="content-wrapper">
+                <div class="char-image-container">
+                    <img src="https://agent.qianwen.com/mos/fa88e8c2c57c4e11a4e0d03df471dfb3/49eafad2aeeb271baeaa1a242619927e" alt="楚子航艺术形象：黑发男子手持长剑，眼神冷峻，身穿深色外套，背景黑暗，突显其永燃的瞳术师形象" class="char-image">
+                </div>
+                <div class="text-content">
+                    <h3 class="character-name">楚子航</h3>
+                    <p class="character-intro">
+                        路明非在仕兰中学的校友，高一级学长；父母离异，随母与继父生活；学习成绩优异；肩上有世界之树印记，是少数主动找到卡塞尔学院的混血种；实战能力极强，任务成功率100%；因血统失控导致黄金瞳永不熄灭；毕业后进入执行部，成为孤狼型专员。
+                    </p>
+                    <p class="character-intro">
+                        面瘫、冷静理智、作息精确，被调侃为"机器人"；外表冷峻，实则关心后辈，有"老妈子"潜质，反差萌明显；沉默寡言但内心细腻，重视同伴；因弑父阴影与夏弥之死而背负沉重情感负担。
+                    </p>
+                    <div class="quote-title"><i class="fas fa-quote-left"></i> 经典台词</div>
+                    <div class="quote-block">"如果命运是场游戏，那我要做那个改写规则的人。"</div>
+                    <div class="quote-block">"有些事，不是看到希望才去坚持，而是坚持了才看到希望。"</div>
+                    <div class="quote-block">"我不怕死，但我怕你死。"</div>
+                    <div class="quote-block">"我猜每个人的一生里都会遇见某个人，喜欢上她。有些人在合适的时间相遇，就像是在春天遇到花开，于是一切都会很好，他们会相恋、订婚、结婚、一起生活。而有些人在错误的时间相遇，就像是在冬天隔着冰看见浮上来换气的鱼，鱼换完气沉到水下去，再也看不见了，什么结果都没有。"</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 上杉绘梨衣 -->
+        <section id="huiliyi" class="character-section">
+            <div class="section-header">
+                <div class="dragon-border"></div>
+                <h2 class="section-title">THE SILENT MONSTER</h2>
+                <p class="section-subtitle">手握审判之力，心怀纯真之愿，樱花般凋零的小怪兽</p>
+            </div>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <h3 class="character-name">上杉绘梨衣</h3>
+                    <p class="character-intro">
+                        21岁女性，已故；出生日期1991年12月25日；因古龙血污染血统极高，依赖死侍胎儿血清维持稳定；开口即为龙语，被视为哑巴；声音动听；在梅津寺夕阳下因路明非的拥抱首次感受到爱，自此世界只容得下他一人；她的死亡使路明非陷入自责，促使其为复仇再次交易生命。
+                    </p>
+                    <p class="character-intro">
+                        心思单纯，天然呆，性格温顺；向往温暖与自由；对男性毫无防备，像猫咪一样乖巧；无法完全控制言灵，容易暴走；虽拥毁灭之力却不愿伤害任何人；内心渴望被爱与陪伴。
+                    </p>
+                    <div class="quote-title"><i class="fas fa-quote-left"></i> 经典台词</div>
+                    <div class="quote-block">"凡王之血，必以剑终！汝必以痛，偿还僭越！汝必以眼，偿还狂妄！汝必以血，偿还背叛！我重临世界之日 ，诸逆臣皆当死去！"</div>
+                    <div class="quote-block">"外面的世界好大！没关系的，跟Sakura在外面到处玩，很开心，所以我能坚持下来。这是我一生里最自由的时间，以前没有过，以后也不会有。"</div>
+                    <div class="quote-block">"世界很温柔。我很喜欢这样的世界······但世界不喜欢我。"</div>
+                    <div class="quote-block">"Sakura最好了。"</div>
+                </div>
+                <div class="char-image-container">
+                    <img src="https://agent.qianwen.com/mos/fa88e8c2c57c4e11a4e0d03df471dfb3/0eef176605931e057fc5e45403a95802" alt="上杉绘梨衣艺术形象：身穿红白相间的传统巫女服，手中握着标志性的黄色橡皮鸭，画面温馨唯美，还原其小怪兽特质" class="char-image">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 音乐播放器 -->
+    <div class="music-player">
+        <div class="player-header">
+            <div class="player-title"><i class="fas fa-music"></i> 龙族之音</div>
+            <div style="color: #a0b0ff; font-size: 0.9rem;">背景音乐</div>
+        </div>
+        <div class="player-controls">
+            <button id="playBtn" class="play-btn"><i class="fas fa-play"></i></button>
+            <div class="track-info">
+                <div id="currentTrack" class="track-name">龙族街舞整活走起</div>
+                <div class="track-author">Dragon Dance</div>
+            </div>
+        </div>
+        <div class="volume-control">
+            <i class="fas fa-volume-up" style="color: #a0b0ff;"></i>
+            <input type="range" min="0" max="1" step="0.01" value="0.5" class="volume-slider" id="volumeSlider">
+        </div>
+        <div class="track-list">
+            <div class="track-item active" data-src="https://houzi8.com/music/1607547" data-name="龙族街舞整活走起" data-author="Dragon Dance">
+                <span>龙族街舞整活走起</span>
+                <span>03:05</span>
+            </div>
+            <div class="track-item" data-src="https://houzi8.com/music/1516859" data-name="中国风电子舞曲" data-author="舞龙舞狮">
+                <span>中国风电子舞曲</span>
+                <span>02:35</span>
+            </div>
+            <div class="track-item" data-src="https://houzi8.com/music/1512405" data-name="龙族秘语" data-author="Whispers of the Dragon">
+                <span>龙族秘语</span>
+                <span>01:07</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="main-footer">
+        <img src="https://agent.qianwen.com/mos/fa88e8c2c57c4e11a4e0d03df471dfb3/918d2bd756b77962920b0edbbcacd09d" alt="卡塞尔学院徽章：金属质感徽章，包含皇冠、S与T字母、星座图案和麦穗，设计精美" class="footer-emblem">
+        <div class="footer-links">
+            <a href="https://baike.baidu.com/item/%E8%B7%AF%E6%98%8E%E9%9D%9E/1311461" class="footer-link">路明非百科</a>
+            <a href="https://baike.baidu.com/item/%E8%B7%AF%E9%B8%A3%E6%B3%BD/1601435" class="footer-link">路鸣泽百科</a>
+            <a href="https://baike.baidu.com/item/%E6%A5%9A%E5%AD%90%E8%88%AA/10800951?" class="footer-link">楚子航百科</a>
+            <a href="https://baike.baidu.com/item/%E4%B8%8A%E6%9D%89%E7%B9%AA%E6%A2%A8%E8%A1%A3/2932758" class="footer-link">绘梨衣百科</a>
+            <a href="https://dna.qq.com/webplat/info/news_version3/37362/61695/61712/61715/61833/m22834/202407/955632.shtml" class="footer-link">龙族幻想官网</a>
+        </div>
+        <div class="disclaimer">
+            本内容由AI生成，可能存在错误或不准确之处。请在使用前自行核实信息的准确性。<br>
+            所有角色与设定源自江南所著《龙族》系列小说，图片与音乐资源均标注来源，仅用于展示目的。
+        </div>
+    </footer>
+
+    <script>
+        // 星空登录界面
+        const loginScreen = document.getElementById('loginScreen');
+        const loginForm = document.getElementById('loginForm');
+        const mainNav = document.querySelector('.main-nav');
+        const musicPlayer = document.querySelector('.music-player');
+        const canvas = document.getElementById('starsCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // 设置Canvas尺寸
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // 星星数组
+        let stars = [];
+        const starCount = 300;
+
+        // 流星数组
+        let meteors = [];
+
+        // 初始化星星
+        function initStars() {
+            stars = [];
+            for (let i = 0; i < starCount; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 1.5 + 0.5,
+                    speed: Math.random() * 0.3 + 0.1,
+                    opacity: Math.random() * 0.7 + 0.3,
+                    twinkleSpeed: Math.random() * 0.05 + 0.02,
+                    twinklePhase: Math.random() * Math.PI * 2
+                });
+            }
+        }
+
+        // 绘制星星
+        function drawStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // 绘制背景渐变
+            const gradient = ctx.createRadialGradient(
+                canvas.width/2, canvas.height/2, 0,
+                canvas.width/2, canvas.height/2, canvas.width
+            );
+            gradient.addColorStop(0, 'rgba(11, 12, 42, 0.8)');
+            gradient.addColorStop(1, 'rgba(0, 0, 0, 1)');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // 绘制星星
+            stars.forEach(star => {
+                ctx.beginPath();
+                const currentOpacity = star.opacity + Math.sin(Date.now() * star.twinkleSpeed + star.twinklePhase) * 0.3;
+                ctx.globalAlpha = Math.max(0.1, Math.min(1, currentOpacity));
+                ctx.fillStyle = 'white';
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // 星星移动（视差效果）
+                star.y += star.speed;
+                if (star.y > canvas.height) {
+                    star.y = 0;
+                    star.x = Math.random() * canvas.width;
+                }
+            });
+
+            // 绘制流星
+            meteors.forEach((meteor, index) => {
+                ctx.beginPath();
+                ctx.moveTo(meteor.x, meteor.y);
+                ctx.lineTo(meteor.x - meteor.length * Math.cos(meteor.angle), 
+                          meteor.y - meteor.length * Math.sin(meteor.angle));
+                
+                // 流星尾迹渐变
+                const gradient = ctx.createLinearGradient(
+                    meteor.x, meteor.y,
+                    meteor.x - meteor.length * Math.cos(meteor.angle),
+                    meteor.y - meteor.length * Math.sin(meteor.angle)
+                );
+                gradient.addColorStop(0, 'rgba(64, 156, 255, 0.8)');
+                gradient.addColorStop(1, 'rgba(64, 156, 255, 0)');
+                
+                ctx.strokeStyle = gradient;
+                ctx.lineWidth = meteor.width;
+                ctx.stroke();
+                
+                // 流星头部光晕
+                ctx.beginPath();
+                ctx.arc(meteor.x, meteor.y, meteor.width * 1.5, 0, Math.PI * 2);
+                const radialGradient = ctx.createRadialGradient(
+                    meteor.x, meteor.y, 0,
+                    meteor.x, meteor.y, meteor.width * 3
+                );
+                radialGradient.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
+                radialGradient.addColorStop(1, 'rgba(64, 156, 255, 0)');
+                ctx.fillStyle = radialGradient;
+                ctx.fill();
+                
+                // 更新流星位置
+                meteor.x += meteor.speed * Math.cos(meteor.angle);
+                meteor.y += meteor.speed * Math.sin(meteor.angle);
+                
+                // 减少流星长度和宽度（拖尾效果）
+                meteor.length *= 0.97;
+                meteor.width *= 0.97;
+                
+                // 移除看不见的流星
+                if (meteor.x < -100 || meteor.x > canvas.width + 100 || 
+                    meteor.y < -100 || meteor.y > canvas.height + 100 ||
+                    meteor.width < 0.1) {
+                    meteors.splice(index, 1);
+                }
+            });
+
+            // 随机生成新流星
+            if (Math.random() < 0.02) {
+                meteors.push({
+                    x: Math.random() * canvas.width,
+                    y: -20,
+                    length: Math.random() * 50 + 30,
+                    width: Math.random() * 3 + 2,
+                    speed: Math.random() * 10 + 5,
+                    angle: Math.PI / 4 + Math.random() * Math.PI / 6
+                });
+            }
+
+            requestAnimationFrame(drawStars);
+        }
+
+        // 鼠标移动效果
+        let mouseX = canvas.width / 2;
+        let mouseY = canvas.height / 2;
+
+        canvas.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            // 鼠标附近的星星稍微聚集
+            stars.forEach(star => {
+                const dx = mouseX - star.x;
+                const dy = mouseY - star.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                if (distance < 150) {
+                    const force = (150 - distance) / 150 * 0.5;
+                    star.x += dx * 0.001 * force;
+                    star.y += dy * 0.001 * force;
+                }
+            });
+        });
+
+        // 初始化并开始动画
+        initStars();
+        drawStars();
+
+        // 登录表单提交
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 触发流星特效（从按钮位置发出）
+            const rect = this.querySelector('.login-btn').getBoundingClientRect();
+            meteors.push({
+                x: rect.left + rect.width / 2,
+                y: rect.top + rect.height / 2,
+                length: 80,
+                width: 4,
+                speed: 15,
+                angle: Math.PI / 2
+            });
+            
+            // 淡出登录界面
+            setTimeout(() => {
+                loginScreen.style.opacity = '0';
+                setTimeout(() => {
+                    loginScreen.style.display = 'none';
+                    // 显示导航和音乐播放器
+                    mainNav.style.display = 'block';
+                    musicPlayer.style.display = 'block';
+                    // 滚动到顶部
+                    window.scrollTo(0, 0);
+                }, 1500);
+            }, 800);
+        });
+
+        // 音乐播放器功能
+        const audio = new Audio();
+        let currentTrackIndex = 0;
+        const tracks = [
+            { src: `https://houzi8.com/music/1607547`, name: "龙族街舞整活走起", author: "Dragon Dance", duration: "03:05" },
+            { src: `https://houzi8.com/music/1516859`, name: "中国风电子舞曲", author: "舞龙舞狮", duration: "02:35" },
+            { src: `https://houzi8.com/music/1512405`, name: "龙族秘语", author: "Whispers of the Dragon", duration: "01:07" }
+        ];
+
+        const playBtn = document.getElementById('playBtn');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const currentTrackElement = document.getElementById('currentTrack');
+        const trackItems = document.querySelectorAll('.track-item');
+
+        // 加载并播放指定曲目
+        function loadTrack(index) {
+            currentTrackIndex = index;
+            const track = tracks[index];
+            audio.src = track.src;
+            audio.load();
+            currentTrackElement.textContent = track.name;
+            
+            // 更新活跃曲目样式
+            trackItems.forEach((item, i) => {
+                item.classList.toggle('active', i === index);
+            });
+            
+            // 如果之前正在播放，继续播放
+            if (!audio.paused) {
+                audio.play();
+            }
+        }
+
+        // 播放/暂停
+        playBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            } else {
+                audio.pause();
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+            }
+        });
+
+        // 音量控制
+        volumeSlider.addEventListener('input', () => {
+            audio.volume = volumeSlider.value;
+        });
+
+        // 曲目点击
+        trackItems.forEach((item, index) => {
+            item.addEventListener('click', () => {
+                loadTrack(index);
+                audio.play();
+                playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            });
+        });
+
+        // 音频事件监听
+        audio.addEventListener('play', () => {
+            playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+        });
+
+        audio.addEventListener('pause', () => {
+            playBtn.innerHTML = '<i class="fas fa-play"></i>';
+        });
+
+        audio.addEventListener('ended', () => {
+            // 播放下一首
+            currentTrackIndex = (currentTrackIndex + 1) % tracks.length;
+            loadTrack(currentTrackIndex);
+            audio.play();
+        });
+
+        // 初始化第一首曲目
+        loadTrack(0);
+        audio.volume = 0.5;
+
+        // 平滑滚动导航
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 导航栏滚动显示/隐藏
+        let lastScrollTop = 0;
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > 100) {
+                mainNav.style.display = 'block';
+                
+                if (scrollTop > lastScrollTop) {
+                    // 向下滚动，隐藏导航
+                    mainNav.style.transform = 'translateY(-100%)';
+                } else {
+                    // 向上滚动，显示导航
+                    mainNav.style.transform = 'translateY(0)';
+                }
+            } else {
+                mainNav.style.transform = 'translateY(-100%)';
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+
+        // 添加背景装饰粒子
+        function createParticles() {
+            const particlesContainer = document.createElement('div');
+            particlesContainer.style.position = 'fixed';
+            particlesContainer.style.top = '0';
+            particlesContainer.style.left = '0';
+            particlesContainer.style.width = '100%';
+            particlesContainer.style.height = '100%';
+            particlesContainer.style.pointerEvents = 'none';
+            particlesContainer.style.zIndex = '-1';
+            document.body.appendChild(particlesContainer);
+
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'bg-particle';
+                particle.style.width = Math.random() * 200 + 50 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.opacity = Math.random() * 0.1 + 0.05;
+                particle.style.animation = `pulse ${Math.random() * 10 + 10}s infinite alternate`;
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // 页面加载完成后创建粒子
+        window.addEventListener('load', createParticles);
+    </script>
+</body>
+</html>
